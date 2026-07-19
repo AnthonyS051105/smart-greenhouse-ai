@@ -40,6 +40,7 @@ Dua pipeline AI independen + lapisan serving yang diintegrasikan ke backend Fast
 2. **Preparation:** imputasi missing, scaling (StandardScaler).
 3. **Feature Engineering:**
    - `temp_humidity_interaction = temperature * humidity`
+   - `soil_light_interaction = soil_moisture * light_intensity`
    - `time_of_day` (pagi/siang/sore) one-hot
    - rolling average (jika data time-series)
 4. **Modeling:**
@@ -53,7 +54,7 @@ Dua pipeline AI independen + lapisan serving yang diintegrasikan ke backend Fast
 ```python
 def predict_irrigation(features: dict) -> dict:
     """
-    Input : {"temperature":29.5,"humidity":72.3,"pressure":1008.2,"hour":8}
+    Input : {"temperature":29.5,"humidity":72.3,"soil_moisture":45.0,"light_intensity":850.0,"hour":8}
     Output: {"recommended_duration_sec":180,"confidence":0.87}
     """
 ```

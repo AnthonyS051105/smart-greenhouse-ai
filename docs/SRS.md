@@ -30,7 +30,7 @@ Lihat `shared/glossary.md`.
 AI adalah "otak" pengambilan keputusan: menentukan kebutuhan irigasi & menilai kualitas panen. Output dikonsumsi backend untuk aktuasi & pengisian `health_score`.
 
 ### 2.2 Karakteristik Data
-- **Regresi:** data tabular (suhu, kelembapan, tekanan, dsb).
+- **Regresi:** data tabular (suhu, kelembapan udara, kelembapan tanah, intensitas cahaya, dsb).
 - **Vision:** citra tanaman (cabai) dari ESP32-CAM saat produksi; dataset publik saat pelatihan.
 
 ### 2.3 Batasan
@@ -47,7 +47,7 @@ AI adalah "otak" pengambilan keputusan: menentukan kebutuhan irigasi & menilai k
 |----|-----------|-----------|
 | AI-FR-01 | Melakukan EDA pada dataset irigasi/pertanian. | Wajib |
 | AI-FR-02 | Melakukan data preparation (cleaning, scaling). | Wajib |
-| AI-FR-03 | Melakukan feature engineering (mis. suhu×kelembapan, waktu hari). | Wajib |
+| AI-FR-03 | Melakukan feature engineering (mis. suhu×kelembapan udara, kelembapan tanah×intensitas cahaya, waktu hari). | Wajib |
 | AI-FR-04 | Melatih model regresi (baseline Linear → Random Forest). | Wajib |
 | AI-FR-05 | Mengevaluasi dengan MSE, RMSE, R². | Wajib |
 | AI-FR-06 | Mengekspor model terlatih (joblib/pickle). | Wajib |
@@ -103,6 +103,8 @@ AI adalah "otak" pengambilan keputusan: menentukan kebutuhan irigasi & menilai k
 | Predicting Watering the Plants | https://www.kaggle.com/datasets/nelakurthisudheer/dataset-for-predicting-watering-the-plants |
 | Smart Farming Sensor Data | https://www.kaggle.com/datasets/atharvasoundankar/smart-farming-sensor-data-for-yield-prediction |
 | Smart Agriculture Dataset | https://www.kaggle.com/datasets/chaitanyagopidesi/smart-agriculture-dataset |
+
+> **Catatan revisi sensor:** Set sensor final proyek adalah suhu, kelembapan udara (DHT11), kelembapan tanah (Capacitive Soil Moisture Sensor v1.2), dan intensitas cahaya (BH1750) — **tanpa** tekanan udara maupun kadar gas. Dataset publik di atas umumnya menyediakan kolom tekanan/gas yang **tidak dipakai**; prioritaskan dataset yang punya kolom soil moisture & light/solar radiation (mis. "Smart Farming Sensor Data", "Smart Agriculture Dataset"), dan buang/abaikan kolom yang tidak relevan (pressure, gas) saat data preparation (AI-T06).
 
 ### 5.2 Computer Vision
 | Dataset / Model | Tautan |
